@@ -1,0 +1,32 @@
+package api.ArmonizacionCatastral.Controllers;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import api.ArmonizacionCatastral.Model.General.Combo;
+import api.ArmonizacionCatastral.Model.General.FilterCodigo;
+import api.ArmonizacionCatastral.Model.Respuesta.RespuestaApi;
+import api.ArmonizacionCatastral.Service.IProvinciaService;
+
+
+
+@RestController
+@RequestMapping("/provincia/")
+public class ProvinciaControllers {
+	@Autowired
+	private IProvinciaService serviceProvincia;
+	
+	@PostMapping("listar")
+	public ResponseEntity<RespuestaApi<List<Combo>>> listarProvincia(@RequestBody FilterCodigo filtro)   {
+		List<Combo> lista  = serviceProvincia.listarProvincia(filtro);
+		RespuestaApi<List<Combo>>  result = new RespuestaApi<List<Combo>>(  true, "Success", lista );
+		return new ResponseEntity<>(result, HttpStatus.OK);
+	}
+}
